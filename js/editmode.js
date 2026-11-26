@@ -36,7 +36,9 @@ let lastLockToast = 0;
 function lockedToast() {
   if (Date.now() - lastLockToast < 1500) return;
   lastLockToast = Date.now();
-  toast('🔒 Edição desligada. Clique em "🔒 Visualização" no topo para poder alterar.');
+  toast(isTech()
+    ? '👷 Login de técnico: só visualização. Você pode adicionar fotos em CTO, CEO, emenda e reserva técnica.'
+    : '🔒 Edição desligada. Clique em "🔒 Visualização" no topo para poder alterar.');
 }
 
 // Envolve as ações: na visualização elas só avisam
@@ -100,6 +102,7 @@ new MutationObserver(lockPanelControls).observe(document.getElementById('panelBo
 
 /** Liga/desliga o modo edição */
 function setEditMode(on) {
+  if (on && isTech()) { lockedToast(); on = false; }
   if (!on && !STATE.locked) {
     // Antes de travar, conclui o que estava sendo feito
     if (typeof isGeomanEditingCableId !== 'undefined' && isGeomanEditingCableId) toggleGeomanEditCable(isGeomanEditingCableId);
@@ -117,7 +120,8 @@ function setEditMode(on) {
     btn.title = STATE.locked ? 'Somente visualização. Clique para liberar a edição.' : 'Edição liberada. Clique para travar.';
   }
   const sb = document.getElementById('sb-mode');
-  if (sb) sb.innerHTML = STATE.locked ? '🔒 Somente visualização' : '<b style="color:#4ade80;">✏️ Modo edição</b>';
+  if (sb) sb.innerHTML = isTech() ? '👷 <b style="color:#38bdf8;">Técnico</b>: visualização e fotos'
+    : STATE.locked ? '🔒 Somente visualização' : '<b style="color:#4ade80;">✏️ Modo edição</b>';
   const name = document.getElementById('projectName');
   if (name) name.readOnly = STATE.locked;
   map.eachLayer(applyLockToLayer);
@@ -126,6 +130,7 @@ function setEditMode(on) {
 }
 
 function toggleEditMode() {
+  if (isTech()) { lockedToast(); return; }
   setEditMode(STATE.locked);
   toast(STATE.locked ? '🔒 Edição travada' : '✏️ Edição liberada. Lembre de travar quando terminar.');
 }
@@ -150,6 +155,12 @@ function revertLockedState(baseJson) {
     window.lockReverting = false;
   }
   lockedToast();
+}
+
+/** Login de técnico: trava tudo de vez e esconde o que é de edição */
+function applyTechMode() {
+  document.body.classList.add('tech-mode');
+  setEditMode(false);
 }
 
 setEditMode(false);

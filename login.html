@@ -153,8 +153,8 @@
 
     <form id="login-form">
       <div class="form-group">
-        <label>E-mail</label>
-        <input type="email" id="email" required placeholder="seu@email.com">
+        <label>E-mail ou usuário</label>
+        <input type="text" id="email" required placeholder="seu@email.com ou usuário do técnico" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username">
       </div>
       <div class="form-group">
         <label>Senha</label>
@@ -206,8 +206,8 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-config.js?v=4"></script>
-  <script src="js/auth.js?v=43"></script>
+  <script src="js/firebase-config.js?v=6"></script>
+  <script src="js/auth.js?v=44"></script>
   <script>
     function toggleView(viewId) {
       document.getElementById('login-view').style.display = 'none';

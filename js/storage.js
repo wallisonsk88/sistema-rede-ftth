@@ -30,7 +30,8 @@ function setSyncStatus(status) {
 /** Grava o estado atual no Firestore (dados + nome/data na lista do dashboard) */
 async function flushCloudSave() {
   cloudSaveTimeout = null;
-  if (!pendingStateJson || !currentUser || !currentProjectId) return;
+  // Técnico não grava o projeto (só fotos, que vão direto pela photos.js)
+  if (!pendingStateJson || !currentUser || !currentProjectId || isTech()) return;
 
   const json = pendingStateJson;
   pendingStateJson = null;
@@ -178,6 +179,7 @@ function applyDataToState(data, opts = {}) {
 /** Carrega o projeto do Firestore */
 async function loadFromCloud() {
   currentUser = await requireAuth();
+  if (isTech() && typeof applyTechMode === 'function') applyTechMode();
 
   if (!currentProjectId) {
     window.location.href = 'dashboard.html';
@@ -185,7 +187,7 @@ async function loadFromCloud() {
   }
 
   try {
-    const doc = await userProjectDataRef(currentUser.uid).doc(currentProjectId).get();
+    const doc = await userProjectDataRef(dataUid()).doc(currentProjectId).get();
     if (!doc.exists) {
       alert('Projeto não encontrado. Redirecionando para o painel...');
       window.location.href = 'dashboard.html';

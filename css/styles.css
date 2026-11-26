@@ -1199,6 +1199,8 @@ svg:focus, path:focus, .leaflet-interactive:focus { outline: none !important; }
 .edit-toggle { background: #334155; color: #e2e8f0; border-color: #475569; font-weight: 700; }
 .edit-toggle.editing { background: #16a34a; color: #fff; border-color: #16a34a; box-shadow: 0 0 0 2px rgba(22,163,74,.35); }
 body.locked .edit-only { opacity: .35; }
+/* Login de técnico: o que é de edição some */
+body.tech-mode .edit-only, body.tech-mode #editModeBtn { display: none !important; }
 body.locked .locked-action { opacity: .45; cursor: not-allowed !important; }
 body.locked #panelBody input:disabled, body.locked #panelBody select:disabled, body.locked #panelBody textarea:disabled { opacity: .8; cursor: not-allowed; }
 body.locked .project-name-input { cursor: default; }

@@ -20,11 +20,19 @@ const photoLoading = {}; // elementId -> busca em andamento (o painel e o upload
 
 /** Fotos do usuário logado na nuvem */
 function cloudPhotosRef() {
-  return fbDB.collection('users').doc(currentUser.uid).collection('photos');
+  return fbDB.collection('users').doc(dataUid()).collection('photos');
+}
+
+/** Técnico só põe fotos em CTO, CEO, emenda de rompimento e reserva técnica */
+function techCanAddPhoto(id) {
+  if (STATE.splices.some(s => s.id === id)) return true;
+  if (typeof findCableMark === 'function' && findCableMark(id)) return true;
+  return STATE.olts.some(p => (p.pons || []).some(pon => (pon.ramais || []).some(r => (r.ctos || []).some(c => c.id === id))));
 }
 
 /** Adiciona uma foto a um elemento (POP, CEO, CTO ou emenda) */
 async function addPhoto(elementId, base64Data, caption) {
+  if (isTech() && !techCanAddPhoto(elementId)) throw new Error('o login de técnico só adiciona fotos em CTO, CEO, emenda e reserva técnica');
   // Lista carregada antes: assim uma busca atrasada não apaga a foto nova da tela
   await getPhotos(elementId).catch(() => {});
   const ref = cloudPhotosRef().doc();
@@ -33,7 +41,9 @@ async function addPhoto(elementId, base64Data, caption) {
     elementId: elementId,
     data: base64Data,
     caption: caption || '',
-    date: new Date().toISOString()
+    date: new Date().toISOString(),
+    by: currentUser.uid,
+    byEmail: currentUser.email || ''
   };
   (photoCache[elementId] = photoCache[elementId] || []).push({ id: ref.id, ...record });
   if (typeof logChanges === 'function') logChanges([{ t: `📸 Foto adicionada em ${photoElementLabel(elementId)}`, id: elementId }]);
@@ -185,11 +195,11 @@ window.openLightbox = async function(photoId) {
 
   overlay.innerHTML = `
     <div style="position:absolute; top:15px; right:20px; display:flex; gap:12px; z-index:100000;">
-      <button onclick="event.stopPropagation(); removePhotoAndClose('${photo.id}')" style="background:rgba(239,68,68,0.8); border:none; color:#fff; padding:8px 16px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600;">🗑️ Excluir</button>
+      ${isTech() ? '' : `<button onclick="event.stopPropagation(); removePhotoAndClose('${photo.id}')" style="background:rgba(239,68,68,0.8); border:none; color:#fff; padding:8px 16px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600;">🗑️ Excluir</button>`}
       <button onclick="document.getElementById('photo-lightbox').remove()" style="background:rgba(255,255,255,0.15); border:none; color:#fff; padding:8px 16px; border-radius:8px; cursor:pointer; font-size:18px; font-weight:bold;">✕</button>
     </div>
     <img src="${photo.data}" style="max-width:92vw; max-height:82vh; border-radius:8px; box-shadow:0 8px 40px rgba(0,0,0,0.5); object-fit:contain;" onclick="event.stopPropagation()">
-    <div style="color:rgba(255,255,255,0.6); font-size:11px; margin-top:10px;">${dateStr}</div>
+    <div style="color:rgba(255,255,255,0.6); font-size:11px; margin-top:10px;">${dateStr}${photo.byEmail ? ' · ' + displayUser(photo.byEmail).replace(/[<>&"']/g, '') : ''}</div>
   `;
 
   overlay.addEventListener('click', () => overlay.remove());
@@ -229,10 +239,12 @@ window.renderPhotoGallery = function(elementId) {
     }
     if (!document.getElementById(containerId)) return;
 
+    const canAdd = !isTech() || techCanAddPhoto(elementId);
     let galleryHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <span style="font-size:10px; font-weight:700; color:var(--text3);">📸 FOTOS (${photos.length}) <span style="font-weight:500;">· ☁️ na nuvem</span></span>
-      </div>
+      </div>`;
+    if (canAdd) galleryHTML += `
       <div class="photo-add-row">
         <label class="photo-add-btn" title="Abrir a câmera e tirar a foto agora">
           📷 Tirar foto
@@ -263,7 +275,7 @@ window.renderPhotoGallery = function(elementId) {
       galleryHTML += `</div>`;
     } else {
       galleryHTML += `<div style="font-size:10px; color:var(--text2); text-align:center; padding:12px; border:1px dashed var(--border); border-radius:6px;">
-        Nenhuma foto. Toque em "📷 Adicionar" para tirar uma foto ou selecionar do galeria.
+        Nenhuma foto.${canAdd ? ' Toque em "📷 Tirar foto" ou "🖼️ Da galeria".' : ''}
       </div>`;
     }
 
@@ -313,7 +325,7 @@ function projectPhotoElementIds() {
  * Cada uma só é apagada do aparelho depois que a nuvem confirma.
  */
 async function migrateLocalPhotosToCloud() {
-  if (!currentUser || !currentProjectId) return 0;
+  if (!currentUser || !currentProjectId || isTech()) return 0;
   const db = await openLegacyPhotoDB();
   if (!db) return 0;
   const all = await new Promise((resolve) => {

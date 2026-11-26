@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (loginForm) {
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = document.getElementById('email').value.trim();
+      const email = loginToEmail(document.getElementById('email').value);
       const password = document.getElementById('password').value;
       const errorMsg = document.getElementById('error-msg');
 
@@ -90,6 +90,10 @@ async function forgotPassword(event) {
   const errorMsg = document.getElementById('error-msg');
   const email = document.getElementById('email').value.trim() || prompt('Digite seu e-mail:');
   if (!email) return;
+  if (!email.includes('@')) {
+    alert('Login de técnico não tem recuperação por e-mail. Peça ao responsável pela rede para criar uma senha nova.');
+    return;
+  }
 
   try {
     await fbAuth.sendPasswordResetEmail(email);

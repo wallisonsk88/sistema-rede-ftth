@@ -10,7 +10,7 @@
 const LOG_MAX_CHANGES = 150;
 const LOG_PAGE = 30;
 
-function projectLogRef(uid = currentUser.uid, projectId = currentProjectId) {
+function projectLogRef(uid = dataUid(), projectId = currentProjectId) {
   return fbDB.collection('users').doc(uid).collection('projectLogs').doc(projectId).collection('entries');
 }
 
@@ -271,7 +271,7 @@ function renderChangeLog(hasMore) {
   let lastDay = '';
   let html = '';
   logEntries.forEach(e => {
-    const items = (e.changes || []).filter(c => !term || c.t.toLowerCase().includes(term) || (e.by || '').toLowerCase().includes(term));
+    const items = (e.changes || []).filter(c => !term || c.t.toLowerCase().includes(term) || displayUser(e.by).toLowerCase().includes(term));
     if (!items.length) return;
     const d = new Date(e.at);
     const day = d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -280,7 +280,7 @@ function renderChangeLog(hasMore) {
       <div class="log-entry">
         <div class="log-head">
           <b>${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</b>
-          <span>${logEsc(e.by)}</span><span>${logEsc(e.device)}</span>
+          <span>${logEsc(displayUser(e.by))}</span><span>${logEsc(e.device)}</span>
         </div>
         ${items.map(c => `<div class="log-item${c.id ? ' link' : ''}" ${c.id ? `onclick="focusLoggedElement('${logEsc(c.id)}')" title="Mostrar no mapa"` : ''}>${logEsc(c.t)}</div>`).join('')}
         ${e.total > (e.changes || []).length ? `<div class="log-item" style="color:var(--text3);">… e mais ${e.total - e.changes.length} alteração(ões)</div>` : ''}

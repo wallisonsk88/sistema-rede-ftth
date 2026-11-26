@@ -1,9 +1,46 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Cada usuário só acessa os próprios projetos
+
+    // Login de técnico ativo, criado pelo dono da conta {owner}
+    function techOf(owner) {
+      let path = /databases/$(database)/documents/technicians/$(request.auth.uid);
+      return request.auth != null && exists(path) &&
+        get(path).data.ownerUid == owner && get(path).data.active == true;
+    }
+
+    // Dono: acesso total aos próprios projetos
     match /users/{uid}/{document=**} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Técnico: só vê os projetos do dono...
+    match /users/{uid}/projects/{pid} {
+      allow read: if techOf(uid);
+    }
+    match /users/{uid}/projectData/{pid} {
+      allow read: if techOf(uid);
+    }
+    // ...e só pode ADICIONAR fotos (não altera nem apaga)
+    match /users/{uid}/photos/{photoId} {
+      allow read: if techOf(uid);
+      allow create: if techOf(uid) && request.resource.data.by == request.auth.uid;
+    }
+    // O histórico registra as fotos que o técnico adicionou
+    match /users/{uid}/projectLogs/{pid}/entries/{entryId} {
+      allow read: if techOf(uid);
+      allow create: if techOf(uid) && request.resource.data.by == request.auth.token.email;
+    }
+
+    // Cadastro dos técnicos (o dono cria, desativa e reativa)
+    match /technicians/{techUid} {
+      allow read: if request.auth != null &&
+        (request.auth.uid == techUid || resource.data.ownerUid == request.auth.uid);
+      allow create: if request.auth != null && techUid != request.auth.uid &&
+        request.resource.data.ownerUid == request.auth.uid;
+      allow update: if request.auth != null && resource.data.ownerUid == request.auth.uid &&
+        request.resource.data.ownerUid == request.auth.uid;
+      allow delete: if request.auth != null && resource.data.ownerUid == request.auth.uid;
     }
   }
 }
