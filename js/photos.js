@@ -85,7 +85,15 @@ function photoElementLabel(id) {
   STATE.olts.forEach(p => (p.pons || []).forEach(pon => (pon.ramais || []).forEach(r => (r.ctos || []).forEach(c => { if (c.id === id) cto = c; }))));
   if (cto) return `CTO "${cto.name}"`;
   const mark = typeof findCableMark === 'function' ? findCableMark(id) : null;
-  if (mark) return `rompimento no cabo "${mark.cable.name}"`;
+  if (mark) return `${mark.kind === 'reserve' ? 'reserva técnica' : 'rompimento'} no cabo "${mark.cable.name}"`;
+  const cable = STATE.cables.find(c => c.id === id);
+  if (cable) return `cabo "${cable.name}"`;
+  for (const p of STATE.olts) {
+    const dio = (p.dios || []).find(d => d.id === id);
+    if (dio) return `DIO "${dio.name}" (POP "${p.name}")`;
+    const eq = [...(p.oltEquipments || []), ...(p.rackItems || [])].find(e => e.id === id);
+    if (eq) return `"${eq.name}" no rack do POP "${p.name}"`;
+  }
   return 'elemento';
 }
 
@@ -139,16 +147,23 @@ function resizeImage(file, maxWidth) {
 
 /** Handler para o input de foto — chamado pelo onchange do <input> */
 window.handlePhotoUpload = async function(elementId, inputEl) {
-  const files = inputEl.files;
-  if (!files || files.length === 0) return;
+  const files = [...(inputEl.files || [])];
+  inputEl.value = ''; // Limpa o input (permite escolher a mesma foto de novo)
+  if (files.length === 0) return;
 
-  for (let i = 0; i < files.length; i++) {
-    const base64 = await resizeImage(files[i]);
-    await addPhoto(elementId, base64, '');
+  toast('⏳ Preparando ' + (files.length > 1 ? files.length + ' fotos...' : 'a foto...'));
+  let saved = 0;
+  for (const file of files) {
+    try {
+      const base64 = await resizeImage(file);
+      await addPhoto(elementId, base64, '');
+      saved++;
+    } catch (e) {
+      console.error('Foto não salva:', e);
+      toast('⚠️ Não foi possível usar "' + (file.name || 'a foto') + '": ' + (e.message || 'formato não suportado'));
+    }
   }
-
-  inputEl.value = ''; // Limpa o input
-  toast('📸 ' + files.length + (files.length > 1 ? ' fotos salvas na nuvem!' : ' foto salva na nuvem!'));
+  if (saved) toast('📸 ' + saved + (saved > 1 ? ' fotos salvas na nuvem!' : ' foto salva na nuvem!'));
   renderPanel();
 };
 
@@ -217,16 +232,23 @@ window.renderPhotoGallery = function(elementId) {
     let galleryHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <span style="font-size:10px; font-weight:700; color:var(--text3);">📸 FOTOS (${photos.length}) <span style="font-weight:500;">· ☁️ na nuvem</span></span>
-        <label style="font-size:10px; color:var(--primary); font-weight:600; cursor:pointer; display:flex; align-items:center; gap:4px;">
-          📷 Adicionar
-          <input type="file" accept="image/*" capture="environment" multiple
+      </div>
+      <div class="photo-add-row">
+        <label class="photo-add-btn" title="Abrir a câmera e tirar a foto agora">
+          📷 Tirar foto
+          <input type="file" accept="image/*" capture="environment" class="allow-locked"
+            style="display:none;" onchange="handlePhotoUpload('${elementId}', this)">
+        </label>
+        <label class="photo-add-btn" title="Escolher fotos que já estão no celular/computador">
+          🖼️ Da galeria
+          <input type="file" accept="image/*" multiple class="allow-locked"
             style="display:none;" onchange="handlePhotoUpload('${elementId}', this)">
         </label>
       </div>
     `;
 
     if (photos.length > 0) {
-      galleryHTML += `<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;">`;
+      galleryHTML += `<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-top:8px;">`;
       photos.forEach(photo => {
         const dateStr = new Date(photo.date).toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit' });
         galleryHTML += `

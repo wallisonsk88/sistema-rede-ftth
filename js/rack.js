@@ -602,6 +602,7 @@ function renderOltDetail(pop, olt) {
     </div>
 
     ${renderPortTable(pop, 'olt:' + olt.id)}
+    ${typeof renderPhotoGallery === 'function' ? renderPhotoGallery(olt.id) : ''}
     ${rackMoveButtons(pop, 'olt:' + olt.id)}
     <button class="btn-full danger" onclick="removeOltEquipment('${pop.id}', '${olt.id}')">🗑️ Remover OLT</button>`;
 }
@@ -834,6 +835,7 @@ function renderDioDetail(pop, dio) {
         </button>`).join('')}
     </div>
 
+    ${typeof renderPhotoGallery === 'function' ? renderPhotoGallery(dio.id) : ''}
     ${rackMoveButtons(pop, 'dio:' + dio.id)}
     <div class="rack-btn-row">
       <button class="rack-btn" ${terminated ? '' : 'disabled'} onclick="rackClearDio('${pop.id}', '${dio.id}')">✂ Tirar todas as fibras</button>
@@ -963,6 +965,7 @@ function renderEquipDetail(pop, item) {
       <textarea class="fp-input" style="height:60px; resize:vertical;" onchange="rackUpdateEquipment('${pop.id}', '${item.id}', 'obs', this.value)">${item.obs || ''}</textarea>
     </div>
     ${renderPortTable(pop, key)}
+    ${typeof renderPhotoGallery === 'function' ? renderPhotoGallery(item.id) : ''}
     ${rackMoveButtons(pop, key)}
     <button class="btn-full danger" onclick="rackRemoveEquipment('${pop.id}', '${item.id}')">🗑️ Remover do rack</button>`;
 }

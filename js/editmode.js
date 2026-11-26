@@ -27,7 +27,7 @@ const EDIT_ACTIONS = [
   'rackAddEquipment', 'rackUpdateEquipment', 'rackRemoveEquipment', 'rackSetPortName', 'rackLinkPort',
   'rackSetLinkProp', 'rackMove', 'rackAddOlt', 'rackConfigurePon', 'rackConnectRamalAt', 'rackDropOnDio',
   'rackTerminate', 'rackAutoTerminate', 'rackAddDio', 'rackUpdateDio', 'rackClearDio', 'rackRemoveDio',
-  'handlePhotoUpload', 'removePhotoAndClose',
+  'removePhotoAndClose',
 ];
 // Ferramentas que podem ser usadas na visualização
 const VIEW_TOOLS = ['select', 'ruler'];

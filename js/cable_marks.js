@@ -191,7 +191,8 @@ function renderCableMarkProps(found) {
         <label>Observação</label>
         <textarea class="input-full" rows="3" placeholder="Ex.: reserva no poste 12, em frente ao mercado" onchange="updateCableMark('${mark.id}', 'obs', this.value)">${escMark(mark.obs)}</textarea>
       </div>
-      <div class="mark-length">
+      ${typeof renderPhotoGallery === 'function' ? renderPhotoGallery(mark.id) : ''}
+      <div class="mark-length" style="margin-top:12px;">
         <div><span>Traçado no mapa</span><b>${formatDist(traced)}</b></div>
         <div><span>Reservas técnicas (${(cable.reserves || []).length})</span><b>+ ${formatDist(reserves)}</b></div>
         <div class="total"><span>Tamanho total do cabo</span><b>${formatDist(traced + reserves)}</b></div>

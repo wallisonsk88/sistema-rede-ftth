@@ -220,6 +220,7 @@ function renderCableProps(cable) {
     <hr style="border:0; border-top:1px dashed var(--border); margin:15px 0;">
     <h3 style="margin-bottom:10px; font-size:12px; color:var(--text); text-transform:uppercase;">Tamanho, Reservas e Rompimentos</h3>
     ${renderCableMarksSection(cable)}
+    <div style="margin-top:12px;">${typeof renderPhotoGallery === 'function' ? renderPhotoGallery(cable.id) : ''}</div>
 
     <hr style="border:0; border-top:1px dashed var(--border); margin:15px 0;">
     <h3 style="margin-bottom:10px; font-size:12px; color:var(--text); text-transform:uppercase;">Alocação de Fibras</h3>

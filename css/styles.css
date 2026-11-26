@@ -1213,3 +1213,9 @@ body.locked .project-name-input { cursor: default; }
 .log-item.link { cursor: pointer; }
 .log-item.link:hover { color: var(--primary); }
 .log-empty { text-align: center; color: var(--text2); padding: 30px 10px; font-size: 13px; }
+
+/* ===== Botões de foto (câmera / galeria) ===== */
+.photo-add-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.photo-add-btn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 6px; border-radius: 8px;
+  border: 1px solid rgba(249,115,22,.45); background: rgba(249,115,22,.1); color: var(--primary); font-size: 12px; font-weight: 700; cursor: pointer; }
+.photo-add-btn:active { transform: scale(.97); }
