@@ -1206,6 +1206,7 @@ body.locked .edit-only { opacity: .35; }
   padding: 1px 5px; font-size: 10px; font-weight: 500; line-height: 1.25; box-shadow: 0 1px 3px rgba(0,0,0,.5); }
 .cto-label b { font-weight: 700; }
 .cto-label span { color: #fbbf24; font-weight: 700; }
+.cto-label i { font-style: normal; font-weight: 700; }
 .hide-cto-labels .cto-label { display: none; }
 
 /* Minha localização (GPS) */

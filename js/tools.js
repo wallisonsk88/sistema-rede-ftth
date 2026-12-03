@@ -28,7 +28,7 @@ function setTool(t) {
   STATE.tool = t;
 
   // Highlight no botão
-  document.querySelectorAll('.tool-btn:not(#tool-gps)').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tool-btn:not(#tool-gps):not(#tool-ctoinfo)').forEach(b => b.classList.remove('active'));
   document.getElementById('tool-' + t)?.classList.add('active');
   document.getElementById('sb-tool').textContent = toolNames[t] || t;
 

@@ -901,7 +901,11 @@ function renderCTOProps(cto, pop, pon, ramal) {
     <div class="fp-row">
       <div class="fp-group">
         <label class="fp-label">Sinal Estimado</label>
-        <input class="fp-input" value="${cto.sinalFinal ? cto.sinalFinal + ' dBm' : 'N/A'}" readonly style="opacity:0.7">
+        ${(() => {
+          const rx = typeof ramalCtoSignals === 'function' ? ramalCtoSignals(pop, pon, ramal)[(ramal.ctos || []).indexOf(cto)] : null;
+          const txt = !info ? 'Sem sinal' : rx !== null && rx !== undefined ? rx.toFixed(2) + ' dBm' : 'N/A';
+          return `<input class="fp-input" value="${txt}" readonly style="font-weight:700; color:${info ? signalColor(rx) : '#ef4444'}">`;
+        })()}
       </div>
     </div>
 
