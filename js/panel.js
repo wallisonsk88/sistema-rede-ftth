@@ -883,9 +883,20 @@ function renderCTOProps(cto, pop, pon, ramal) {
 
     <div class="fp-row">
       <div class="fp-group">
-        <label class="fp-label">Splitter</label>
-        <input class="fp-input" value="${cto.ratio}" readonly style="opacity:0.7">
+        <label class="fp-label">Splitter da CTO</label>
+        <select class="fp-input" onchange="updateCTOSplitter('${pop.id}', '${pon.index}', '${ramal.id}', '${cto.id}', this.value)">
+          ${ctoSplitterOptions(cto, ramal)}
+        </select>
       </div>
+      <div class="fp-group">
+        <label class="fp-label">Atendimento</label>
+        <select class="fp-input" onchange="updateCTOField('${pop.id}', '${pon.index}', '${ramal.id}', '${cto.id}', 'attSplitter', this.value)">
+          ${Object.keys(SPLITTER_BAL).map(k => `<option value="${k}" ${(cto.attSplitter || ramal.attSplitter || '1:8') === k ? 'selected' : ''}>${k}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+
+    <div class="fp-row">
       <div class="fp-group">
         <label class="fp-label">Sinal Estimado</label>
         <input class="fp-input" value="${cto.sinalFinal ? cto.sinalFinal + ' dBm' : 'N/A'}" readonly style="opacity:0.7">
@@ -902,6 +913,31 @@ function renderCTOProps(cto, pop, pon, ramal) {
   </div>`;
   return html;
 }
+
+/** Opções do splitter de entrada da CTO: desbalanceados e balanceados */
+function ctoSplitterOptions(cto, ramal) {
+  const cur = cto.ratio || '';
+  const opt = k => `<option value="${k}" ${cur === k ? 'selected' : ''}>${k}</option>`;
+  const unbal = Object.keys(SPLITTER_UNBAL), bal = Object.keys(SPLITTER_BAL);
+  const extra = cur && !unbal.includes(cur) && !bal.includes(cur) ? `<option value="${cur}" selected>${cur}</option>` : '';
+  return `${extra}<optgroup label="Desbalanceado">${unbal.map(opt).join('')}</optgroup>
+    <optgroup label="Balanceado">${bal.map(opt).join('')}</optgroup>`;
+}
+
+/** Escolha manual do splitter de uma CTO (o tipo acompanha o splitter escolhido) */
+window.updateCTOSplitter = function(popId, ponIndex, ramalId, ctoId, value) {
+  const pop = STATE.olts.find(o => o.id === popId);
+  const pon = pop && pop.pons.find(p => p.index === parseInt(ponIndex));
+  const ramal = pon && pon.ramais.find(r => r.id === ramalId);
+  const cto = ramal && ramal.ctos.find(c => c.id === ctoId);
+  if (!cto || !value) return;
+  cto.ratio = value;
+  cto.type = SPLITTER_UNBAL[value] ? 'desbalanceado' : 'balanceado';
+  saveLocal();
+  if (typeof renderAllCTOMarkers === 'function') renderAllCTOMarkers();
+  renderPanel();
+  toast(`🎛️ ${cto.name}: splitter ${value}`);
+};
 
 window.updateCTOField = function(popId, ponIndex, ramalId, ctoId, field, value) {
   const pop = STATE.olts.find(o => o.id === popId);

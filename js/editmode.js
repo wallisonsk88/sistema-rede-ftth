@@ -21,7 +21,7 @@ const EDIT_ACTIONS = [
   'addCableReserve', 'addCableBreak', 'updateCableMark', 'removeCableMark',
   'popUpdate', 'addPonRota', 'removePonRota', 'updatePonRota', 'addOltEquipment', 'removeOltEquipment',
   'updateOltEquipment', 'addRamal', 'removeRamal', 'updateRamal', 'generateRamalCTOs', 'updateCTORatio',
-  'updateCTOAttSplitter', 'preparePlaceCTO', 'updateCTOField',
+  'updateCTOAttSplitter', 'preparePlaceCTO', 'updateCTOField', 'updateCTOSplitter',
   'dropFiber', 'removeFusion', 'installSplitterInSplice', 'setSpliceInputCable', 'dropFiberToSplitter',
   'removeSplitterInput', 'updateSplitterInput', 'setFusion', 'updateSpliceField',
   'rackAddEquipment', 'rackUpdateEquipment', 'rackRemoveEquipment', 'rackSetPortName', 'rackLinkPort',

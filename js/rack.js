@@ -747,7 +747,7 @@ function renderRamalBlock(pop, pon, i, ramal, olt, ponToOltMap) {
 
       const ratios = Object.keys(ramal.type === 'desbalanceado' ? SPLITTER_UNBAL : SPLITTER_BAL);
       const ratioSelect = `<select style="font-size:10px; padding:2px; background:var(--surface2); border:1px solid var(--border); color:var(--text); border-radius:3px; outline:none; width:100%;" onchange="updateCTORatio('${pop.id}', ${i}, '${ramal.id}', ${idx}, this.value)">
-        ${ratios.map(k => `<option value="${k}" ${cto.ratio === k ? 'selected' : ''}>${k}</option>`).join('')}
+        ${typeof ctoSplitterOptions === 'function' ? ctoSplitterOptions(cto, ramal) : ratios.map(k => `<option value="${k}" ${cto.ratio === k ? 'selected' : ''}>${k}</option>`).join('')}
       </select>`;
 
       ramalHtml += `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; font-size:10px; gap:4px;">

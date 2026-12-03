@@ -357,6 +357,7 @@ function updateCTORatio(popId, ponIndex, ramalId, ctoIdx, ratioVal) {
 
   if(ramal && ramal.ctos[ctoIdx]) {
     ramal.ctos[ctoIdx].ratio = ratioVal;
+    ramal.ctos[ctoIdx].type = SPLITTER_UNBAL[ratioVal] ? 'desbalanceado' : 'balanceado';
     saveLocal();
     renderPanel();
   }

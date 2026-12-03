@@ -139,6 +139,7 @@ function describeChanges(oldD, newD) {
     if (oc.name !== cto.name && o.ramal.id === ramal.id) add(`📦 CTO renomeada: ${logQ(oc.name)} → ${nm}`, cto.id);
     if (o.ramal.id !== ramal.id) add(`📦 CTO ${logQ(oc.name)} passou do ramal ${logQ(o.ramal.name)} para ${logQ(ramal.name)}${oc.name !== cto.name ? ` (agora ${nm})` : ''}`, cto.id);
     if (oc.ratio !== cto.ratio) add(`📦 CTO ${nm}: splitter ${oc.ratio || '-'} → ${cto.ratio || '-'}`, cto.id);
+    if ((oc.attSplitter || '') !== (cto.attSplitter || '') && o.ramal.attSplitter === ramal.attSplitter) add(`📦 CTO ${nm}: splitter de atendimento ${oc.attSplitter || '-'} → ${cto.attSplitter || '-'}`, cto.id);
     if (oc.cableId !== cto.cableId || String(oc.fiberIndex || '') !== String(cto.fiberIndex || '')) {
       const cName = id => logQ(((newD.cables || []).find(c => c.id === id) || (oldD.cables || []).find(c => c.id === id) || {}).name);
       add(`📦 CTO ${nm}: ligação ${oc.cableId ? cName(oc.cableId) + ' ' + logFiber(oc.fiberIndex || '?') : 'nenhuma'} → ${cto.cableId ? cName(cto.cableId) + ' ' + logFiber(cto.fiberIndex || '?') : 'nenhuma'}`, cto.id);
