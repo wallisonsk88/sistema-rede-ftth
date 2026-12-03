@@ -26,6 +26,11 @@ service cloud.firestore {
       allow read: if techOf(uid);
       allow create: if techOf(uid) && request.resource.data.by == request.auth.uid;
     }
+    // Troca de splitter da CTO feita pelo técnico em campo
+    match /users/{uid}/fieldEdits/{pid} {
+      allow read: if techOf(uid);
+      allow create, update: if techOf(uid) && request.resource.data.keys().hasOnly(['ctos']);
+    }
     // O histórico registra as fotos que o técnico adicionou
     match /users/{uid}/projectLogs/{pid}/entries/{entryId} {
       allow read: if techOf(uid);

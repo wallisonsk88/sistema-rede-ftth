@@ -135,6 +135,15 @@ function placeCTO(lat, lng) {
 
 let ctoMarkersLayer = L.layerGroup().addTo(map);
 
+// Nome e splitter em cima de cada CTO (somem de longe para não poluir o mapa)
+const CTO_LABEL_MIN_ZOOM = 16;
+function updateCtoLabelZoom() {
+  document.getElementById('map').classList.toggle('hide-cto-labels', map.getZoom() < CTO_LABEL_MIN_ZOOM);
+}
+map.on('zoomend', updateCtoLabelZoom);
+updateCtoLabelZoom();
+const ctoLabelEsc = s => String(s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
 /** Renderiza as CTOs e cuida do arraste mantendo o snap */
 function renderAllCTOMarkers() {
   ctoMarkersLayer.clearLayers();
@@ -151,8 +160,9 @@ function renderAllCTOMarkers() {
             const bgColor = !hasSignal ? '#64748b' : (fColor ? fColor.hex : (pon.color || '#3b82f6'));
 
             const icon = L.divIcon({
-              html: `<div class="marker-cto" style="background:${bgColor}; color:#000; border:2px ${hasSignal ? 'solid #fff' : 'dashed #ef4444'}; border-radius:4px; width:26px; height:26px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:bold; box-shadow:0 2px 5px rgba(0,0,0,0.4);">
+              html: `<div class="marker-cto" style="position:relative; background:${bgColor}; color:#000; border:2px ${hasSignal ? 'solid #fff' : 'dashed #ef4444'}; border-radius:4px; width:26px; height:26px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:bold; box-shadow:0 2px 5px rgba(0,0,0,0.4);">
                        ${ctoIdx + 1}
+                       <span class="cto-label"><b>${ctoLabelEsc(cto.name)}</b><span>${ctoLabelEsc(cto.ratio || '-')}${cto.attSplitter ? ' · ' + ctoLabelEsc(cto.attSplitter) : ''}</span></span>
                      </div>`,
               className: 'marker-cto',
               iconSize: [26, 26],

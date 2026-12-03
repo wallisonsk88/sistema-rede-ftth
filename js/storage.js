@@ -193,9 +193,13 @@ async function loadFromCloud() {
       window.location.href = 'dashboard.html';
       return;
     }
-    applyDataToState(JSON.parse(doc.data().json));
+    const data = JSON.parse(doc.data().json);
+    // Trocas de splitter feitas por técnico em campo (fieldedits.js)
+    const fieldApplied = typeof applyFieldEdits === 'function' ? await applyFieldEdits(data) : [];
+    applyDataToState(data);
     saveLocal(); // registra o estado inicial no histórico de desfazer (ainda sem gravar na nuvem)
     lastCloudJson = lockBaseJson;
+    if (fieldApplied.length) commitFieldEdits(fieldApplied, lockBaseJson);
     projectLoaded = true;
     setSyncStatus('saved');
   } catch (e) {

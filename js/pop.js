@@ -358,7 +358,9 @@ function updateCTORatio(popId, ponIndex, ramalId, ctoIdx, ratioVal) {
   if(ramal && ramal.ctos[ctoIdx]) {
     ramal.ctos[ctoIdx].ratio = ratioVal;
     ramal.ctos[ctoIdx].type = SPLITTER_UNBAL[ratioVal] ? 'desbalanceado' : 'balanceado';
+    if (typeof clearFieldEdit === 'function') clearFieldEdit(ramal.ctos[ctoIdx].id);
     saveLocal();
+    if (typeof renderAllCTOMarkers === 'function') renderAllCTOMarkers();
     renderPanel();
   }
 }
@@ -371,7 +373,9 @@ function updateCTOAttSplitter(popId, ponIndex, ramalId, ctoIdx, attVal) {
 
   if(ramal && ramal.ctos[ctoIdx]) {
     ramal.ctos[ctoIdx].attSplitter = attVal;
+    if (typeof clearFieldEdit === 'function') clearFieldEdit(ramal.ctos[ctoIdx].id);
     saveLocal();
+    if (typeof renderAllCTOMarkers === 'function') renderAllCTOMarkers();
     renderPanel();
   }
 }

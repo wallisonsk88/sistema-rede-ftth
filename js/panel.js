@@ -875,6 +875,8 @@ function renderCTOProps(cto, pop, pon, ramal) {
       </div>
     </div>
 
+    ${cto.lat ? `<div id="gps-distance" style="font-size:12px; margin:-8px 0 14px; padding:8px 10px; background:var(--bg3); border-radius:6px; border:1px solid var(--border);"></div>` : ''}
+
     <div class="fp-group">
       <label class="fp-label">Nome da CTO</label>
       <input class="fp-input" value="${cto.name}"
@@ -884,13 +886,13 @@ function renderCTOProps(cto, pop, pon, ramal) {
     <div class="fp-row">
       <div class="fp-group">
         <label class="fp-label">Splitter da CTO</label>
-        <select class="fp-input" onchange="updateCTOSplitter('${pop.id}', '${pon.index}', '${ramal.id}', '${cto.id}', this.value)">
+        <select class="fp-input${isTech() ? ' allow-locked' : ''}" onchange="${isTech() ? `techSetCtoSplitter('${cto.id}', 'ratio', this.value)` : `updateCTOSplitter('${pop.id}', '${pon.index}', '${ramal.id}', '${cto.id}', this.value)`}">
           ${ctoSplitterOptions(cto, ramal)}
         </select>
       </div>
       <div class="fp-group">
         <label class="fp-label">Atendimento</label>
-        <select class="fp-input" onchange="updateCTOField('${pop.id}', '${pon.index}', '${ramal.id}', '${cto.id}', 'attSplitter', this.value)">
+        <select class="fp-input${isTech() ? ' allow-locked' : ''}" onchange="${isTech() ? `techSetCtoSplitter('${cto.id}', 'attSplitter', this.value)` : `updateCTOField('${pop.id}', '${pon.index}', '${ramal.id}', '${cto.id}', 'attSplitter', this.value)`}">
           ${Object.keys(SPLITTER_BAL).map(k => `<option value="${k}" ${(cto.attSplitter || ramal.attSplitter || '1:8') === k ? 'selected' : ''}>${k}</option>`).join('')}
         </select>
       </div>
@@ -933,6 +935,7 @@ window.updateCTOSplitter = function(popId, ponIndex, ramalId, ctoId, value) {
   if (!cto || !value) return;
   cto.ratio = value;
   cto.type = SPLITTER_UNBAL[value] ? 'desbalanceado' : 'balanceado';
+  if (typeof clearFieldEdit === 'function') clearFieldEdit(cto.id);
   saveLocal();
   if (typeof renderAllCTOMarkers === 'function') renderAllCTOMarkers();
   renderPanel();
@@ -949,9 +952,10 @@ window.updateCTOField = function(popId, ponIndex, ramalId, ctoId, field, value) 
   const cto = ramal.ctos.find(c => c.id === ctoId);
   if (cto) {
     cto[field] = value;
+    if ((field === 'ratio' || field === 'attSplitter') && typeof clearFieldEdit === 'function') clearFieldEdit(cto.id);
     saveLocal();
-    // Atualiza tooltip
-    if (typeof renderAllCTOMarkers === 'function' && field === 'name') renderAllCTOMarkers();
+    // Atualiza o nome/splitter mostrado em cima da CTO no mapa
+    if (typeof renderAllCTOMarkers === 'function' && ['name', 'ratio', 'attSplitter'].includes(field)) renderAllCTOMarkers();
     renderPanel();
   }
 }

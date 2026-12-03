@@ -138,6 +138,8 @@ async function deleteProject(event, id) {
     // Histórico de alterações do projeto
     const logs = await fbDB.collection('users').doc(currentUser.uid).collection('projectLogs').doc(id).collection('entries').get();
     await Promise.all(logs.docs.map(d => d.ref.delete()));
+    // Trocas de splitter feitas em campo pelo técnico
+    await fbDB.collection('users').doc(currentUser.uid).collection('fieldEdits').doc(id).delete();
     localStorage.removeItem(LEGACY_PROJECT_PREFIX + id);
   } catch (e) {
     console.error(e);
