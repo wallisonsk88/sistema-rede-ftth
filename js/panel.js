@@ -900,12 +900,10 @@ function renderCTOProps(cto, pop, pon, ramal) {
 
     <div class="fp-row">
       <div class="fp-group">
-        <label class="fp-label">Sinal Estimado</label>
-        ${(() => {
-          const rx = typeof ramalCtoSignals === 'function' ? ramalCtoSignals(pop, pon, ramal)[(ramal.ctos || []).indexOf(cto)] : null;
-          const txt = !info ? 'Sem sinal' : rx !== null && rx !== undefined ? rx.toFixed(2) + ' dBm' : 'N/A';
-          return `<input class="fp-input" value="${txt}" readonly style="font-weight:700; color:${info ? signalColor(rx) : '#ef4444'}">`;
-        })()}
+        <label class="fp-label">Sinal (dBm)</label>
+        <input class="fp-input" type="text" inputmode="decimal" placeholder="Ex.: -19,50" value="${cto.sinal !== undefined && cto.sinal !== null ? cto.sinal : ''}"
+          style="font-weight:700; color:${signalColor(ctoSignalValue(cto))}"
+          onchange="updateCTOField('${pop.id}', '${pon.index}', '${ramal.id}', '${cto.id}', 'sinal', this.value.trim())">
       </div>
     </div>
 
@@ -959,7 +957,7 @@ window.updateCTOField = function(popId, ponIndex, ramalId, ctoId, field, value) 
     if ((field === 'ratio' || field === 'attSplitter') && typeof clearFieldEdit === 'function') clearFieldEdit(cto.id);
     saveLocal();
     // Atualiza o nome/splitter mostrado em cima da CTO no mapa
-    if (typeof renderAllCTOMarkers === 'function' && ['name', 'ratio', 'attSplitter'].includes(field)) renderAllCTOMarkers();
+    if (typeof renderAllCTOMarkers === 'function' && ['name', 'ratio', 'attSplitter', 'sinal'].includes(field)) renderAllCTOMarkers();
     renderPanel();
   }
 }

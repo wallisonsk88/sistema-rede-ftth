@@ -83,7 +83,7 @@ async function exportKMZ() {
                 <description><![CDATA[
 Hierarquia: ${pop.name} -> ${pon.rotaName} -> ${ramal.name}<br>
 Splitter: ${cto.ratio}<br>
-Sinal Estimado: ${cto.sinalFinal ? cto.sinalFinal + ' dBm' : 'N/A'}<br>
+Sinal Estimado: ${cto.sinal ? cto.sinal + ' dBm' : 'N/A'}<br>
 Observações: ${cto.obs || 'Nenhuma'}
                 ]]></description>
                 <styleUrl>#style-cto</styleUrl>

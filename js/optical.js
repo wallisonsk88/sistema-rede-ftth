@@ -87,25 +87,10 @@ function calculateOpticalCascade(txPower, ctos) {
   return results;
 }
 
-/** Sinal (Rx) em cada CTO de um ramal, em ordem (usado no rack, no painel e no mapa) */
-function calcOpticalPower(txPower, ramal) {
-  return calculateOpticalCascade(txPower, (ramal && ramal.ctos) || []);
-}
-window.calcOpticalPower = calcOpticalPower;
-
-/** Potência de saída da OLT em que a PON está (ou a do POP) */
-function ponTxPower(pop, pon) {
-  let tx = pop.outputPower;
-  if (typeof buildPonToOltMap === 'function' && pop.oltEquipments) {
-    const olt = pop.oltEquipments.find(o => o.id === buildPonToOltMap(pop)[pon.index]);
-    if (olt && olt.outputPower !== undefined) tx = olt.outputPower;
-  }
-  return tx || 4;
-}
-
-/** Sinais (dBm, número ou null) de todas as CTOs do ramal */
-function ramalCtoSignals(pop, pon, ramal) {
-  return calcOpticalPower(ponTxPower(pop, pon), ramal).map(r => (r && r.rx !== '--' ? parseFloat(r.rx) : null));
+/** Sinal da CTO digitado pelo usuário (dBm, número ou null) */
+function ctoSignalValue(cto) {
+  const v = parseFloat(String(cto && cto.sinal !== undefined ? cto.sinal : '').replace(',', '.'));
+  return isNaN(v) ? null : v;
 }
 
 /** Cor do sinal: vermelho abaixo de -25, amarelo fora da faixa ideal, verde no ideal */

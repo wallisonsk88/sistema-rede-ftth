@@ -158,7 +158,6 @@ function renderAllCTOMarkers() {
   STATE.olts.forEach(pop => {
     (pop.pons || []).forEach(pon => {
       (pon.ramais || []).forEach(ramal => {
-        const signals = typeof ramalCtoSignals === 'function' ? ramalCtoSignals(pop, pon, ramal) : [];
         (ramal.ctos || []).forEach((cto, ctoIdx) => {
           if (cto.lat && cto.lng) {
 
@@ -170,7 +169,7 @@ function renderAllCTOMarkers() {
             const icon = L.divIcon({
               html: `<div class="marker-cto" style="position:relative; background:${bgColor}; color:#000; border:2px ${hasSignal ? 'solid #fff' : 'dashed #ef4444'}; border-radius:4px; width:26px; height:26px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:bold; box-shadow:0 2px 5px rgba(0,0,0,0.4);">
                        ${ctoIdx + 1}
-                       <span class="cto-label"><b>${ctoLabelEsc(cto.name)}</b><span>${ctoLabelEsc(cto.ratio || '-')}${cto.attSplitter ? ' · ' + ctoLabelEsc(cto.attSplitter) : ''}</span><i style="color:${hasSignal ? signalColor(signals[ctoIdx]) : '#ef4444'}">${!hasSignal ? 'sem sinal' : signals[ctoIdx] !== null && signals[ctoIdx] !== undefined ? signals[ctoIdx].toFixed(2) + ' dBm' : '--'}</i></span>
+                       <span class="cto-label"><b>${ctoLabelEsc(cto.name)}</b><span>${ctoLabelEsc(cto.ratio || '-')}${cto.attSplitter ? ' · ' + ctoLabelEsc(cto.attSplitter) : ''}</span>${ctoSignalValue(cto) !== null ? `<i style="color:${signalColor(ctoSignalValue(cto))}">${ctoSignalValue(cto).toFixed(2)} dBm</i>` : ''}</span>
                      </div>`,
               className: 'marker-cto',
               iconSize: [26, 26],

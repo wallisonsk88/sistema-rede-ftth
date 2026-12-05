@@ -739,8 +739,9 @@ function renderRamalBlock(pop, pon, i, ramal, olt, ponToOltMap) {
     `;
 
     ramal.ctos.forEach((cto, idx) => {
-      const res = cascadeResults[idx];
-      const rxVal = res ? parseFloat(res.rx) : 0;
+      const rxNum = typeof ctoSignalValue === 'function' ? ctoSignalValue(cto) : null;
+      const res = rxNum !== null ? { rx: rxNum.toFixed(2) } : null;
+      const rxVal = res ? rxNum : 0;
       const isBad = rxVal < -25;
       const isWarn = rxVal > -15 || (rxVal < -23 && rxVal >= -25);
       const colorStyle = isBad ? 'color:var(--red)' : isWarn ? 'color:var(--yellow)' : 'color:var(--green)';
