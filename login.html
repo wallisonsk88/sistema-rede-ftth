@@ -8,13 +8,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
+      --bg: #1f0d03;
+      --surface: #2d1406;
+      --primary: #f97316;
+      --primary-hover: #ea580c;
       --text1: #f8fafc;
-      --text2: #94a3b8;
-      --border: #334155;
+      --text2: #f3c6a0;
+      --border: #5a2e12;
       --error: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
@@ -131,9 +131,11 @@
       margin: 0 auto;
     }
     @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    /* Tema laranja */
+    body { background: radial-gradient(circle at 50% 0%, #f25c05 0%, #7a2a05 45%, #1f0d03 100%); }
   </style>
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#0f1625">
+  <meta name="theme-color" content="#f25c05">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="MEGA FTTX">
@@ -217,6 +219,6 @@
       document.getElementById('reg-error-msg').style.display = 'none';
     }
   </script>
-  <script src="js/pwa.js?v=1"></script>
+  <script src="js/pwa.js?v=2"></script>
 </body>
 </html>

@@ -4,10 +4,10 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg:        #0b1120;
-  --surface:   #111827;
-  --surface2:  #1a2235;
-  --border:    rgba(255,255,255,0.08);
+  --bg:        #1f0d03;
+  --surface:   #2d1406;
+  --surface2:  #3d1c09;
+  --border:    rgba(255,160,90,0.18);
   --primary:   #f97316;
   --primary-g: linear-gradient(135deg, #f97316, #fcd34d);
   --cyan:      #fcd34d;
@@ -17,8 +17,8 @@
   --purple:    #8b5cf6;
   --orange:    #f97316;
   --text:      #f1f5f9;
-  --text2:     #94a3b8;
-  --text3:     #475569;
+  --text2:     #f3c6a0;
+  --text3:     #b9845c;
   --panel-w:   440px;
   --topbar-h:  54px;
   --radius:    10px;
@@ -176,7 +176,7 @@ body {
   left: 54px;
   top: 50%;
   transform: translateY(-50%);
-  background: #1e2d45;
+  background: #4a220c;
   color: var(--text);
   font-size: 11px;
   font-weight: 600;
@@ -338,7 +338,7 @@ path.leaflet-interactive:focus {
 }
 .fp-input:focus, .fp-select:focus { border-color: var(--primary); background: rgba(249,115,22,0.05); }
 .fp-select { cursor: pointer; }
-.fp-select option { background: #1a2235; }
+.fp-select option { background: #3d1c09; }
 /* Título de grupo (nome do cabo) dentro das listas: fundo escuro, texto laranja */
 select optgroup { background: #0f1625; color: #f97316; font-weight: 700; font-style: normal; }
 select optgroup option { color: var(--text); font-weight: 400; }
@@ -438,7 +438,7 @@ select optgroup option { color: var(--text); font-weight: 400; }
   top: 45px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(11,17,32,0.9);
+  background: rgba(31,13,3,0.9);
   border: 1px solid rgba(249,115,22,0.5);
   padding: 3px 8px;
   border-radius: 20px;
@@ -451,7 +451,7 @@ select optgroup option { color: var(--text); font-weight: 400; }
 }
 
 .distance-label {
-  background: rgba(11,17,32,0.85);
+  background: rgba(31,13,3,0.85);
   border: 1px solid rgba(255,255,255,0.12);
   padding: 2px 8px;
   border-radius: 12px;
@@ -465,14 +465,14 @@ select optgroup option { color: var(--text); font-weight: 400; }
    POPUP
    ============================================================ */
 .leaflet-popup-content-wrapper {
-  background: #1a2235 !important;
+  background: #3d1c09 !important;
   border: 1px solid rgba(249,115,22,0.3) !important;
   border-radius: 10px !important;
   box-shadow: 0 8px 32px rgba(0,0,0,0.6) !important;
   color: #f1f5f9 !important;
   padding: 0 !important;
 }
-.leaflet-popup-tip { background: #1a2235 !important; }
+.leaflet-popup-tip { background: #3d1c09 !important; }
 .leaflet-popup-content { margin: 0 !important; font-family: 'Inter', sans-serif; }
 
 .popup-box { padding: 12px 14px; min-width: 200px; }
@@ -513,7 +513,7 @@ select optgroup option { color: var(--text); font-weight: 400; }
 }
 
 .toast {
-  background: #1e2d45;
+  background: #4a220c;
   border: 1px solid rgba(249,115,22,0.4);
   border-radius: 10px;
   padding: 9px 18px;
@@ -542,7 +542,7 @@ select optgroup option { color: var(--text); font-weight: 400; }
   bottom: 50px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(11,17,32,0.92);
+  background: rgba(31,13,3,0.92);
   border: 1px solid var(--primary);
   padding: 10px 20px;
   border-radius: 24px;
@@ -1202,7 +1202,7 @@ body.locked .edit-only { opacity: .35; }
 /* Nome e splitter em cima das CTOs no mapa */
 .cto-label { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%);
   display: flex; flex-direction: column; align-items: center; white-space: nowrap; pointer-events: none;
-  background: rgba(15,22,37,.88); color: #f1f5f9; border: 1px solid rgba(255,255,255,.18); border-radius: 4px;
+  background: rgba(45,20,6,.9); color: #f1f5f9; border: 1px solid rgba(255,255,255,.18); border-radius: 4px;
   padding: 1px 5px; font-size: 10px; font-weight: 500; line-height: 1.25; box-shadow: 0 1px 3px rgba(0,0,0,.5); }
 .cto-label b { font-weight: 700; }
 .cto-label span { color: #fbbf24; font-weight: 700; }
@@ -1224,7 +1224,7 @@ body.locked .project-name-input { cursor: default; }
 /* ===== Histórico de alterações ===== */
 .log-modal { max-width: 760px; width: 94vw; }
 .log-day { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: capitalize; margin: 14px 0 6px; }
-.log-entry { background: var(--surface2, #1a2235); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+.log-entry { background: var(--surface2, #3d1c09); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
 .log-head { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--text2); margin-bottom: 4px; }
 .log-head b { color: var(--text); }
 .log-item { font-size: 12px; color: var(--text); padding: 3px 0; border-top: 1px dashed rgba(255,255,255,.06); }
@@ -1237,3 +1237,25 @@ body.locked .project-name-input { cursor: default; }
 .photo-add-btn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 6px; border-radius: 8px;
   border: 1px solid rgba(249,115,22,.45); background: rgba(249,115,22,.1); color: var(--primary); font-size: 12px; font-weight: 700; cursor: pointer; }
 .photo-add-btn:active { transform: scale(.97); }
+
+
+/* ============================================================
+   TEMA LARANJA (cor da empresa): menu lateral e barra de cima em laranja vivo
+   ============================================================ */
+.toolbar { background: linear-gradient(180deg, #ff7a18 0%, #f25c05 100%); border-right: 1px solid #c2410c; }
+.tool-group-sep { background: rgba(255,255,255,.35); }
+.tool-btn:hover { background: rgba(255,255,255,.2); }
+.tool-btn .tl { color: #fff; }
+.tool-btn.active { background: #fff; border-color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.tool-btn.active .tl { color: #c2410c; }
+.topbar { background: linear-gradient(90deg, #f25c05 0%, #ff8a1f 100%); border-bottom: 1px solid #c2410c; }
+.topbar .logo, .topbar .project-name-input { color: #fff; }
+.topbar .logo span { color: #fff7d6; }
+.topbar .logo-icon { background: #fff; }
+.topbar-sep { background: rgba(255,255,255,.35); }
+.project-name-input:hover { background: rgba(255,255,255,.15); }
+.project-name-input:focus { background: rgba(255,255,255,.22); }
+.topbar-btn { background: rgba(60,20,0,.22); border-color: rgba(255,255,255,.35); color: #fff; }
+.topbar-btn:hover { background: rgba(60,20,0,.35); color: #fff; border-color: #fff; }
+.topbar-btn.primary { background: #fff; color: #c2410c; }
+.edit-toggle { background: rgba(60,20,0,.35); color: #fff; border-color: rgba(255,255,255,.45); }

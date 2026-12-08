@@ -23,13 +23,13 @@
   style.textContent = `
     #pwa-install { position: fixed; left: 50%; transform: translateX(-50%); bottom: 42px; z-index: 99990;
       display: flex; align-items: center; gap: 10px; width: min(440px, calc(100vw - 24px)); box-sizing: border-box;
-      background: #1a2235; color: #f1f5f9; border: 1px solid #f97316; border-radius: 12px;
+      background: #3d1c09; color: #f1f5f9; border: 1px solid #f97316; border-radius: 12px;
       padding: 10px 12px; box-shadow: 0 8px 24px rgba(0,0,0,.45); font: 13px Inter, sans-serif; }
     #pwa-install img { width: 34px; height: 34px; border-radius: 8px; }
     #pwa-install .go { background: #f97316; color: #fff; border: 0; border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     #pwa-install .x { background: none; border: 0; color: #94a3b8; font-size: 18px; cursor: pointer; padding: 0 4px; }
     #pwa-ios { position: fixed; inset: 0; z-index: 99995; background: rgba(0,0,0,.7); display: flex; align-items: flex-end; justify-content: center; }
-    #pwa-ios > div { background: #1a2235; color: #f1f5f9; border-radius: 16px 16px 0 0; padding: 20px; width: 100%; max-width: 480px; font: 14px/1.5 Inter, sans-serif; }
+    #pwa-ios > div { background: #3d1c09; color: #f1f5f9; border-radius: 16px 16px 0 0; padding: 20px; width: 100%; max-width: 480px; font: 14px/1.5 Inter, sans-serif; }
     #pwa-ios ol { margin: 10px 0 14px 20px; } #pwa-ios b { color: #f97316; }
     #pwa-ios button { width: 100%; background: #f97316; color: #fff; border: 0; border-radius: 10px; padding: 12px; font-weight: 700; }`;
   document.head.appendChild(style);

@@ -8,14 +8,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-hover: #334155;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
+      --bg: #1f0d03;
+      --surface: #2d1406;
+      --surface-hover: #4a220c;
+      --primary: #f97316;
+      --primary-hover: #ea580c;
       --text1: #f8fafc;
-      --text2: #94a3b8;
-      --border: #334155;
+      --text2: #f3c6a0;
+      --border: #5a2e12;
       --danger: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
@@ -145,9 +145,13 @@
       .user-info { flex-wrap: wrap; gap: 8px; }
       .header-actions { flex-wrap: wrap; gap: 10px; }
     }
+    /* Tema laranja: barra de cima em laranja vivo */
+    .topbar { background: linear-gradient(90deg, #f25c05 0%, #ff8a1f 100%); border-bottom-color: #c2410c; }
+    .topbar .user-info { color: #fff; }
+    .btn-logout { border-color: rgba(255,255,255,.5); color: #fff; background: rgba(60,20,0,.2); }
   </style>
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#0f1625">
+  <meta name="theme-color" content="#f25c05">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="MEGA FTTX">
@@ -206,6 +210,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="js/firebase-config.js?v=6"></script>
   <script src="js/dashboard.js?v=52"></script>
-  <script src="js/pwa.js?v=1"></script>
+  <script src="js/pwa.js?v=2"></script>
 </body>
 </html>
